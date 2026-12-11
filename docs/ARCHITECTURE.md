@@ -56,6 +56,22 @@ Notes:
 - Art style preview images use the image model at low quality and count toward a small separate cap (default 3) so they do not eat the story's 12. (Claude, 2026-12-11)
 - Character names chosen by the parent are excluded from image prompts by construction: character visual blocks never contain the name. (Claude, following Juliën's decision B9)
 
+## 5b. Central prompt file (Juliën asked for one central place; format and location by Claude, 2026-12-11)
+
+- Every prompt or prompt fragment sent to an LLM lives in one file: TallTale/prompts/prompts.yaml. This includes the planner, revision, repair, cohesion check, brief inspiration cards, art style preview text, runtime interpretation, child-facing reply rules, and the fixed blocks used to compose image prompts (style block wrapper, character and location block templates).
+- Each entry has: id, version, purpose, the model role it is sent to (planner, cohesion, interpret, brief, image), and a Jinja2 template with named variables. Python code never contains prompt text, only prompt ids and variables.
+- A small PromptRegistry loads and validates the file at startup (pydantic), fails loudly on missing variables, and returns the rendered text plus the prompt id, version and a hash. Those three are written to the JSONL logs with every call, so each result can be traced to the exact prompt version.
+- Language: entries can later get per-language variants (for example planner.system.en, planner.system.nl) without changing code.
+- Why YAML: readable multi-line text, comments allowed, already used for the brief and config.
+
+## 5c. Runtime and export details (Claude, from round 3 decisions)
+
+- Interpret result gets an extra field input_quality: ok, garbled, off_topic. Garbled or off_topic means no child_facing_reply; the game shows the node's pre-approved re-ask line. After max_reasks (config, default 2) it shows the buttons.
+- Every open_prompt node in the StoryPlan carries a reask_line and a bridge_line (pre-approved, used when child-facing replies are off).
+- Endings gallery: Ren'Py persistent data stores unlocked ending ids; a custom screen shows them. Persistent data survives across playthroughs: https://sources.debian.org/src/renpy/8.0.3%2Bdfsg-1/sphinx/source/persistent.rst
+- Scenes without an image: the compiler picks the most recent image of the same location and shows it with a blur transform.
+- Export produces two PDFs: storybook.pdf (keepsake layout) and parent_report.pdf (concise). Both reuse existing images; no generation calls at export time apart from moderation.
+
 ## 6. Open architectural questions
 
 - Whether the brief builder writes YAML as its output (YAML stays the canonical format) or replaces it.

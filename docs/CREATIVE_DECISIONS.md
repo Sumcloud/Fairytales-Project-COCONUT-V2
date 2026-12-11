@@ -73,6 +73,13 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 |---|----------|-----|------|
 | P1 | Open prompts accept short typed text, with a "show me choices" button always available, because typing is hard at this age. | Juliën | 2026-12-11 |
 | P2 | The player never sees raw model output: only pre-approved text or a validated child-facing reply. | Juliën | 2026-12-11 |
+| P4 | Child-facing reply: the LLM may return one short, moderated sentence acknowledging the child's answer. Can be switched off in settings, in which case a pre-approved bridging line from planning is shown. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
+| P5 | Garbled or unrelated input gets no reply. The game gently re-asks the question (pre-approved line). After repeated failures it falls back to the buttons. | Juliën | 2026-12-11 |
+| P6 | The "show me choices" button is large and always visible, with no penalty or "wrong" feeling for using it. | Claude | 2026-12-11 |
+| P7 | An open prompt shows the last line of story text again, plus extra context when needed, so the child knows what is being asked. | Juliën | 2026-12-11 |
+| P8 | Scenes without their own image show the most recent image of the same location, blurred behind the text. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
+| P9 | Every ending, including lesson_missed, closes warmly and invites another try. | Claude | 2026-12-11 |
+| P10 | Unlocked-endings gallery across playthroughs (pinboard style, undiscovered endings as empty pins). Juliën doubted Ren'Py could do this; Claude confirmed it can (persistent data plus a custom screen), so it stays in the game. The parent report covers a single playthrough with the decisions highlighted. | Together | 2026-12-11 |
 | P3 | Endings are tagged lesson_achieved, lesson_partial or lesson_missed, with a gentle explanation for the parent. | Juliën | 2026-12-11 |
 
 ## 6. Parent evaluation and export
@@ -80,7 +87,10 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | # | Decision | Who | Date |
 |---|----------|-----|------|
 | E1 | Parent evaluates the route taken in a local web app; PDF of that route with the child's own typed answers and selected images. | Juliën | 2026-12-11 |
-| E2 | Open: what the parent rates and why (story quality, lesson landing, their own sense of authorship). | Open | |
+| E2 | Evaluation page shows the pinboard with the child's route lit up along the red thread. Per open prompt: the child's words, where the story sent them, and a "did the story understand them?" yes/no. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
+| E3 | Ratings from 1 to 5: did the lesson land; did the child enjoy it; does this feel like my story (authorship and empowerment); were the images consistent. Plus a free-text reflection. | Together | 2026-12-11 |
+| E4 | Two separate exports: (a) a storybook keepsake PDF of the route, nice enough to stand on its own; (b) a concise, somewhat formal parent report (ending type, gentle explanation, the child's answers and interpretation, ratings). | Together (Claude proposed keepsake plus appendix, Juliën split it into two) | 2026-12-11 |
+| E5 | Keep costs down for exports: the PDFs reuse images already generated; no new image or text generation for the export, apart from moderation of the player's text. | Juliën (cost), Claude (how) | 2026-12-11 |
 
 ## 7. Out of scope (v1)
 
@@ -89,5 +99,6 @@ Text-to-speech, voice input, accounts, hosting, mobile or web builds, languages 
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description. Open questions listed.
+- 2026-12-11: Round 3 settled: child-facing reply, garbled input, open prompt layout, blurred backgrounds, endings gallery, evaluation page and ratings, two PDF exports.
 - 2026-12-11: Round 2 settled: look and feel, brief phase order, art style preview, pinboard generation view, graph-first review, parent-chosen names.
 - 2026-12-11: Round 1 settled: parent persona, 15-minute budget, phased brief with dynamic inspiration cards, LLM suggestions allowed, no pre-image checkpoint.
