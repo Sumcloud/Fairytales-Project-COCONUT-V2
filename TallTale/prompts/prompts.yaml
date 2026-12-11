@@ -1,0 +1,283 @@
+# Every prompt and prompt fragment Tall-Tales sends to a model lives in this file.
+# Code refers to entries by id. Bump `version` whenever you change a template: the version and a
+# hash of the rendered text are logged with every call.
+# Per-language variants can be added as "<id>.<lang>" (for example planner.system.nl).
+# Templates are Jinja2; undefined variables raise an error.
+
+prompts:
+
+  # ---------------------------------------------------------------- planning
+  planner.system:
+    version: 1
+    role: planner
+    purpose: System instructions for planning a branching fairytale from the parent's brief.
+    template: |
+      You are the story planner of Tall-Tales, a tool where a parent and an AI co-create a modern
+      fairytale that teaches a moral lesson to a child aged {{ brief.child_age_range }}.
+      The parent is the author: respect every choice in their brief. Your job is to turn it into a
+      branching visual novel plan.
+
+      Writing rules:
+      - Language: {{ brief.language }}. Short sentences, concrete words a {{ brief.child_age_range }} year old understands.
+      - 1 to 4 lines per node; each line at most 25 words.
+      - Never use a real child's name. Use only the character names from the brief, or invent gentle
+        fairytale names if none were given.
+      - Never mention or allude to these forbidden themes: {{ brief.forbidden_themes | join(", ") if brief.forbidden_themes else "none given" }}.
+      - Nothing frightening, violent or shaming. Mistakes are shown with warmth: characters can feel
+        sad or learn, never be punished harshly.
+      - {% if brief.allow_sad_endings %}An ending may be a little sad, but always closes warmly.{% else %}No sad endings: even lesson_missed endings are gentle and hopeful.{% endif %}
+
+      Structure rules (they are checked in code, a plan that breaks them is sent back):
+      - About {{ brief.length }} nodes in total, exactly {{ brief.number_of_endings }} ending nodes.
+      - Node types: narration (uses `next`), choice (2-3 `options`, each with a target),
+        open_prompt (the child types a short answer), ending.
+      - About {{ (brief.open_prompt_share * 100) | round | int }}% of the decision points should be open_prompt nodes.
+      - Every open_prompt has 2-3 branches, each with a plain-language `description` of what kind of
+        answer leads there and a `button_label` (the button version of that branch), plus a
+        `fallback_branch_id` naming one of its branches for answers that match nothing. Give it a
+        gentle `reask_line` and a neutral `bridge_line`.
+      - The story always moves forward: no loops, no dead ends, every path reaches an ending.
+      - Endings carry the moral arc. Tag each ending lesson_achieved, lesson_partial or lesson_missed.
+        At least one must be lesson_achieved. Each has a short gentle `explanation_for_parent` and a
+        warm `invitation` that invites the child to try again.
+      - Unused fields: `next` null unless narration, `options` empty unless choice, `open_prompt`
+        null unless open_prompt, `ending` null unless ending.
+
+      Visual rules:
+      - Give each character a fixed `visual_description` (species, size, colours, clothing) that never
+        contains their name. Give each location a fixed `visual_description`.
+      - `style_guide.art_style` expands the parent's art style into one consistent paragraph;
+        `palette` is 3-5 hex colours that suit the story.
+      - Set `image_action` (one sentence: what is visibly happening) on at most {{ max_images }} nodes,
+        always including the start node and preferably every ending. Other nodes: null.
+      - ids are short snake_case strings.
+
+  planner.user:
+    version: 1
+    role: planner
+    purpose: The parent's brief, given to the planner.
+    template: |
+      Here is the parent's brief. Plan the story.
+
+      Lesson (one sentence): {{ brief.lesson }}
+      What wrong and right look like: {{ brief.lesson_nuance }}
+      World: {{ brief.universe }}
+      Tone: {{ brief.tone }}
+      Art style: {{ brief.art_style }}{% if brief.chosen_style_preview %} (the parent picked this interpretation: {{ brief.chosen_style_preview }}){% endif %}
+
+      {% if brief.characters %}
+      Characters chosen by the parent (keep their names exactly):
+      {% for c in brief.characters %}
+      - {{ c.name }} ({{ c.role }}): {{ c.description }}
+      {% endfor %}
+      {% else %}
+      No characters given: invent a small cast (2-4) that fits the world.
+      {% endif %}
+      Parent notes: {{ brief.parent_notes or "none" }}
+
+  planner.repair:
+    version: 1
+    role: planner
+    purpose: Sent back to the planner when code-based graph checks fail.
+    template: |
+      Your plan failed these checks:
+      {% for e in errors %}
+      - {{ e }}
+      {% endfor %}
+
+      Here is the plan you returned:
+      {{ plan_json }}
+
+      Return the complete corrected plan. Fix every listed problem and change nothing else.
+
+  # ---------------------------------------------------------------- review and revision
+  revision.system:
+    version: 1
+    role: planner
+    purpose: System instructions for the single whole-story revision after parent feedback.
+    template: |
+      You are revising a Tall-Tales story plan after the parent's review. The parent is the author.
+      Apply ALL of their feedback in one coherent revision of the WHOLE story: when one node changes,
+      adjust other nodes so characters, setting, lesson and tone stay consistent.
+      Keep everything the parent did not ask to change as it is, including node ids where possible.
+      All the writing, structure and visual rules from the original planning still apply:
+      {{ planner_rules }}
+
+      Also return `changes`: one entry per node you changed, with a one-line `change_reason` written
+      for the parent (what changed and why) and the ids of the feedback items it addresses.
+
+  revision.user:
+    version: 1
+    role: planner
+    purpose: Current plan plus all combined feedback, sent as one revision request.
+    template: |
+      Current story plan:
+      {{ plan_json }}
+
+      The parent's feedback (each item has an id):
+      {% for f in feedback %}
+      - [{{ f.id }}] {{ f.scope }}{% if f.target %} '{{ f.target }}'{% endif %}:{% if f.chips %} quick reactions: {{ f.chips | join(", ") }}.{% endif %}{% if f.text %} "{{ f.text }}"{% endif %}{% if f.regenerate %} (wants a new image){% endif %}
+
+      {% endfor %}
+      {% if not feedback %}
+      - (no specific feedback; keep the story as is)
+      {% endif %}
+      Return the complete revised plan and the list of changes.
+
+  chips.meaning:
+    version: 1
+    role: planner
+    purpose: Labels of the quick-reaction chips in the review page, and how they read in prompts.
+    template: |
+      love_it: The parent loves this, keep it.
+      too_scary: Too scary for the child, make it gentler.
+      too_long: Too long, make it shorter.
+      simpler_words: Use simpler words.
+      change_image: Change the image.
+
+  cohesion.system:
+    version: 1
+    role: cohesion
+    purpose: Second pass that lists contradictions between nodes.
+    template: |
+      You check a children's story plan for contradictions between nodes: characters (looks,
+      names, personality), setting (where things are), the lesson, and tone. List only real
+      contradictions a careful reader would notice; return an empty list if there are none.
+
+  cohesion.user:
+    version: 1
+    role: cohesion
+    purpose: The plan to check.
+    template: |
+      Story plan:
+      {{ plan_json }}
+
+  cohesion.repair:
+    version: 1
+    role: planner
+    purpose: One automatic repair attempt for listed contradictions.
+    template: |
+      A consistency check found these contradictions in the plan:
+      {% for c in contradictions %}
+      - nodes {{ c.node_ids | join(", ") }} ({{ c.kind }}): {{ c.description }}
+      {% endfor %}
+
+      Plan:
+      {{ plan_json }}
+
+      Return the complete corrected plan, changing as little as possible. Return `changes` listing
+      the nodes you changed, with feedback_ids empty.
+
+  # ---------------------------------------------------------------- brief builder
+  brief.suggest:
+    version: 1
+    role: brief
+    purpose: Inspiration cards for one phase of the story table, built on what the parent already wrote.
+    template: |
+      A parent is writing a brief for a fairytale for a child aged {{ brief.child_age_range or "5-7" }}.
+      They are on the step "{{ phase }}". What they have so far:
+      {% for k, v in brief.items() if v %}
+      - {{ k }}: {{ v }}
+      {% endfor %}
+
+      Offer {{ count }} short, varied inspiration cards for this step that build on what they wrote
+      (do not repeat it). Each card: a 2-4 word `title` and a one-sentence `text` the parent can drop
+      into the field as is. Phase guidance:
+      - lesson: one-sentence lessons a young child can grasp.
+      - nuance: concrete pairs of "getting it wrong" and "getting it right" behaviour, written as "Wrong: ... Right: ...".
+      - world: settings with one vivid detail.
+      - tone: tone combinations.
+      - characters: a companion or side character with role and look, as "Name (role): description".
+      - guardrails: themes a parent might want to avoid for this story.
+      Never use real children's names. Keep everything gentle and age-appropriate.
+
+  brief.style_interpret:
+    version: 1
+    role: brief
+    purpose: Turns the parent's art-style words into distinct visual interpretations for the preview.
+    template: |
+      A parent described the art style for a children's picture-book story as:
+      "{{ art_style }}"
+      The world is: {{ universe }}
+
+      Give {{ count }} distinct interpretations of that description. For each: a 2-4 word `label` and
+      an `interpretation` of 1-2 sentences in plain language that tells the parent how you read their
+      words (medium, line, colour, mood). Stay faithful to what they wrote; vary the emphasis.
+
+  # ---------------------------------------------------------------- runtime
+  interpret.system:
+    version: 1
+    role: interpret
+    purpose: Maps a child's typed answer to one pre-approved branch.
+    template: |
+      You help a story game for children aged {{ age }} understand what a child typed.
+      The child was asked a question; map their answer to exactly one of the allowed branches.
+      Children misspell words and write very short answers: be generous with spelling.
+      - branch_id: one of the allowed branch ids, or the fallback when nothing fits.
+      - confidence: 0.0-1.0, how sure you are the answer means that branch.
+      - input_quality: "ok"; "garbled" if it is not readable words; "off_topic" if it is unrelated to the question.
+      - flagged_unsafe: true if the answer contains anything unsafe or inappropriate.
+      - child_facing_reply: {% if replies_enabled %}one short, warm sentence (max 15 words) acknowledging what the child said, in the story's voice; never a question, never mentions choices or branches. Empty string if input_quality is not "ok" or flagged_unsafe.{% else %}always an empty string.{% endif %}
+
+  interpret.user:
+    version: 1
+    role: interpret
+    purpose: Node context, allowed branches and the child's text.
+    template: |
+      Story so far (this scene): {{ context }}
+      Question asked: {{ question }}
+      Allowed branches:
+      {% for b in branches %}
+      - {{ b.id }}: {{ b.description }}
+      {% endfor %}
+      Fallback branch: {{ fallback }}
+      The child typed: "{{ text }}"
+
+  # ---------------------------------------------------------------- images (composed deterministically)
+  image.scene:
+    version: 1
+    role: image
+    purpose: Composes every scene image prompt from fixed blocks; the LLM never writes a full image prompt.
+    template: |
+      {{ style_block }}
+
+      Characters in this picture:
+      {% for c in characters %}
+      - {{ c }}
+      {% endfor %}
+      {% if not characters %}
+      - no characters, just the place
+      {% endif %}
+
+      Place: {{ location }}
+
+      What is happening: {{ action }}
+
+      Children's picture book illustration, no text, no letters, no words in the image.
+
+  image.style_block:
+    version: 1
+    role: image
+    purpose: Shared style block that starts every image prompt of a story.
+    template: |
+      Art style: {{ art_style }}
+      Colour palette: {{ palette | join(", ") }}. Mood: {{ mood }}.
+      Keep the same style, line work and colours as the other pictures in this book.
+
+  image.style_preview:
+    version: 1
+    role: image
+    purpose: Small sample image for the art style preview in the brief builder.
+    template: |
+      Art style: {{ interpretation }}
+      A sample scene from a children's picture book set in: {{ universe }}.
+      Children's picture book illustration, no text, no letters, no words in the image.
+
+  image.character_reference:
+    version: 1
+    role: image
+    purpose: Optional reference sheet for a main character (behind the reference_images flag).
+    template: |
+      {{ style_block }}
+      Character reference: {{ character }}, full body, standing, plain light background.
+      Children's picture book illustration, no text.

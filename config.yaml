@@ -1,0 +1,85 @@
+# Tall-Tales configuration. Secrets (OPENAI_API_KEY) go in environment variables or .env, never here.
+# Settings changed in the web app's settings overlay are written to settings.local.yaml,
+# which overrides the values below.
+
+language: en                # language of UI strings and generated stories
+provider: openai            # openai | mock  (mock runs the whole pipeline offline)
+runs_dir: runs              # where every run (brief, plan versions, images, logs) is stored
+
+# Model tier presets. Names and prices are config, never hard-coded in the logic.
+# Prices are rough estimates in USD used only for the budget log; check
+# https://openai.com/api/pricing/ before relying on them.
+active_tier: economy        # economy | medium | premium | custom
+tiers:
+  economy:
+    planner: gpt-5.4-mini
+    cohesion: gpt-5.4-mini
+    brief: gpt-5.4-mini
+    interpret: gpt-5.4-mini
+    image: gpt-image-2
+    image_quality: low
+  medium:
+    planner: gpt-5.4
+    cohesion: gpt-5.4-mini
+    brief: gpt-5.4-mini
+    interpret: gpt-5.4-mini
+    image: gpt-image-2
+    image_quality: medium
+  premium:
+    planner: gpt-5.4
+    cohesion: gpt-5.4
+    brief: gpt-5.4-mini
+    interpret: gpt-5.4-mini
+    image: gpt-image-2
+    image_quality: high
+  custom:
+    planner: gpt-5.4-mini
+    cohesion: gpt-5.4-mini
+    brief: gpt-5.4-mini
+    interpret: gpt-5.4-mini
+    image: gpt-image-2
+    image_quality: low
+moderation_model: omni-moderation-latest
+image_size: 1024x1024
+
+# Optional cost estimates per call (USD), used for logging and the optional cost cap.
+cost_estimates:
+  text_call:
+    gpt-5.4-mini: 0.01
+    gpt-5.4: 0.05
+  image:
+    low: 0.006
+    medium: 0.053
+    high: 0.211
+
+caps:
+  max_images_per_story: 12      # nodes with an image in one story
+  max_style_previews: 3
+  max_image_calls_per_story: 20  # images in the story are capped by max_images_per_story; this also covers regenerations
+  max_text_calls_per_story: 40
+  max_cost_per_story_usd: null   # null = no cost cap; otherwise stop cleanly when the estimate passes it
+  max_repair_attempts: 3
+  max_review_rounds: 1
+
+reference_images: false      # optional: one reference image per main character (off by default)
+
+runtime:
+  host: 127.0.0.1
+  port: 8765
+  timeout_seconds: 8
+  confidence_threshold: 0.6
+  child_facing_replies: true
+  max_reasks: 2
+  on_low_confidence: buttons   # buttons | fallback
+
+web:
+  host: 127.0.0.1
+  port: 8000
+
+renpy:
+  sdk_path: null             # e.g. C:\Code\RenPy\renpy-8.5.3-sdk
+  screen_width: 1920
+  screen_height: 1080
+
+export:
+  max_images_in_pdf: 6

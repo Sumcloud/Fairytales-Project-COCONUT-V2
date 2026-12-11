@@ -1,0 +1,58 @@
+# Tall-Tales brief template.
+# Fill this in (or use the story table in the web app, which writes this same file),
+# then run:  TallTale plan templates/brief.yaml
+
+# Language of the story. Only "en" is supported in v1, but it is kept here on purpose.
+language: en
+
+# Age of the child the story is for.
+child_age_range: "5-7"
+
+# The lesson, in ONE sentence: what should your child take away?
+lesson: "It is kind to share, even when you really want something for yourself."
+
+# What do getting it wrong and getting it right look like?
+lesson_nuance: >
+  Wrong: grabbing all the berries and hiding them from friends.
+  Right: noticing a friend is hungry and offering some, even if it means less for you.
+
+# The world the story takes place in.
+universe: "A mossy forest village where animals live in hollow trees and the river talks."
+
+# The tone of the story.
+tone: "warm, gently funny, a little bit magical"
+
+# Optional characters. You choose the names. Names never go into image prompts.
+characters:
+  - name: Pip
+    role: hero
+    description: "a small curious hedgehog with a red scarf"
+  - name: Moss
+    role: companion
+    description: "an old, slow tortoise who tells riddles"
+
+# The art style, in your own words.
+art_style: "soft watercolour picture book, pastel colours, rounded shapes"
+
+# Number of scenes (4 to 30).
+length: 10
+
+# Number of endings (2 to 5).
+number_of_endings: 3
+
+# May an ending be a little sad? (Endings always close warmly and invite another try.)
+allow_sad_endings: false
+
+# Share of decision points where the child types an answer instead of pressing a button (0.0 to 1.0).
+open_prompt_share: 0.3
+
+# Maximum length of a typed answer, in characters.
+max_free_text_length: 60
+
+# Themes the story must never touch.
+forbidden_themes:
+  - death
+  - weapons
+
+# Anything else the story writer should know.
+parent_notes: "My child loves riddles and anything with rivers."

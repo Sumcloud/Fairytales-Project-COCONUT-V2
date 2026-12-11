@@ -1,0 +1,445 @@
+{
+  "title": "Pip and the Biggest Berry Bush",
+  "logline": "A little hedgehog finds the juiciest berries in the forest and has to decide whether to share them with a hungry old friend.",
+  "lesson": "It is kind to share, even when you really want something for yourself.",
+  "language": "en",
+  "style_guide": {
+    "art_style": "Soft watercolour picture-book illustration with gentle pencil outlines, rounded friendly shapes, pastel colours and warm morning light, lots of paper texture.",
+    "palette": [
+      "#f6c6c7",
+      "#b9dfc8",
+      "#fbe7a1",
+      "#a9c7ec",
+      "#d9c3e8"
+    ],
+    "mood": "warm, cosy, a little magical"
+  },
+  "characters": [
+    {
+      "id": "pip",
+      "name": "Pip",
+      "role": "hero",
+      "personality": "curious, eager, sometimes a bit greedy",
+      "visual_description": "a small round hedgehog with soft brown spines, a cream belly, big shiny black eyes and a knitted red scarf"
+    },
+    {
+      "id": "moss",
+      "name": "Moss",
+      "role": "companion",
+      "personality": "slow, kind, loves riddles",
+      "visual_description": "an old green tortoise with a mossy shell, tiny round spectacles and a walking stick made from a twig"
+    }
+  ],
+  "locations": [
+    {
+      "id": "hollow",
+      "name": "Mossy Hollow",
+      "visual_description": "a forest village of hollow trees with round doors and little windows, mushrooms and lanterns on the paths"
+    },
+    {
+      "id": "bush",
+      "name": "The Berry Clearing",
+      "visual_description": "a sunny clearing with one enormous berry bush full of fat red and blue berries, ferns all around"
+    },
+    {
+      "id": "river",
+      "name": "The Talking River",
+      "visual_description": "a slow sparkling river with smooth stones, reeds and a friendly face made of ripples in the water"
+    }
+  ],
+  "start_node_id": "start",
+  "nodes": [
+    {
+      "type": "narration",
+      "characters_present": [
+        "pip"
+      ],
+      "image_action": "the hedgehog stretches in the round doorway of a hollow tree, holding an empty basket",
+      "next": "berries",
+      "options": [],
+      "open_prompt": null,
+      "ending": null,
+      "id": "start",
+      "title": "Pip wakes up",
+      "location_id": "hollow",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "In Mossy Hollow, the sun peeked through the trees."
+        },
+        {
+          "speaker": "pip",
+          "text": "Today I will find the best berries in the whole forest!"
+        }
+      ]
+    },
+    {
+      "type": "narration",
+      "characters_present": [
+        "pip"
+      ],
+      "image_action": "the hedgehog fills a basket to the top with berries in front of a giant berry bush",
+      "next": "moss_hungry",
+      "options": [],
+      "open_prompt": null,
+      "ending": null,
+      "id": "berries",
+      "title": "The biggest bush",
+      "location_id": "bush",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pip found a bush so big it touched the clouds. Well, almost."
+        },
+        {
+          "speaker": "pip",
+          "text": "So many berries! And they are all mine!"
+        }
+      ]
+    },
+    {
+      "type": "open_prompt",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": "the old tortoise looks hopefully at the full basket while the hedgehog hugs it tight",
+      "next": null,
+      "options": [],
+      "open_prompt": {
+        "question": "Moss is hungry. What should Pip do?",
+        "reask_line": "Hmm, Pip did not quite hear. What should Pip do with the berries?",
+        "bridge_line": "Pip thought about it for a moment.",
+        "branches": [
+          {
+            "id": "share",
+            "description": "The child wants Pip to share, give, offer or split the berries with Moss, or be kind to Moss.",
+            "button_label": "Share with Moss",
+            "target": "share_path"
+          },
+          {
+            "id": "keep",
+            "description": "The child wants Pip to keep, hide, eat all the berries, or say no to Moss.",
+            "button_label": "Keep the berries",
+            "target": "keep_path"
+          },
+          {
+            "id": "think",
+            "description": "The child is unsure, asks a question, or suggests something else, like asking someone for advice.",
+            "button_label": "Think about it",
+            "target": "think_path"
+          }
+        ],
+        "fallback_branch_id": "think"
+      },
+      "ending": null,
+      "id": "moss_hungry",
+      "title": "Moss is hungry",
+      "location_id": "bush",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Slowly, slowly, Moss came walking up the path."
+        },
+        {
+          "speaker": "moss",
+          "text": "Oh my. I have not eaten since yesterday. Those berries smell lovely."
+        }
+      ]
+    },
+    {
+      "type": "narration",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": null,
+      "next": "river",
+      "options": [],
+      "open_prompt": null,
+      "ending": null,
+      "id": "share_path",
+      "title": "Pip shares",
+      "location_id": "bush",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pip held out the basket. Moss took one berry, then smiled a big slow smile."
+        },
+        {
+          "speaker": "moss",
+          "text": "Thank you, little friend. Come, let us eat by the river."
+        }
+      ]
+    },
+    {
+      "type": "narration",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": null,
+      "next": "river_alone",
+      "options": [],
+      "open_prompt": null,
+      "ending": null,
+      "id": "keep_path",
+      "title": "Pip keeps them",
+      "location_id": "bush",
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "These are mine. I found them."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Moss nodded quietly and walked away, slowly, slowly."
+        }
+      ]
+    },
+    {
+      "type": "narration",
+      "characters_present": [
+        "pip"
+      ],
+      "image_action": null,
+      "next": "river_choice",
+      "options": [],
+      "open_prompt": null,
+      "ending": null,
+      "id": "think_path",
+      "title": "Pip asks the river",
+      "location_id": "river",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pip was not sure. So Pip ran to the Talking River."
+        },
+        {
+          "speaker": "narrator",
+          "text": "The river bubbled: 'Berries taste sweeter when they are shared.'"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "characters_present": [
+        "pip"
+      ],
+      "image_action": null,
+      "next": null,
+      "options": [
+        {
+          "id": "go_share",
+          "label": "Run back and share",
+          "target": "share_path"
+        },
+        {
+          "id": "stay_keep",
+          "label": "Keep them anyway",
+          "target": "keep_path"
+        }
+      ],
+      "open_prompt": null,
+      "ending": null,
+      "id": "river_choice",
+      "title": "What will Pip do?",
+      "location_id": "river",
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "Sweeter when shared? Hmm."
+        }
+      ]
+    },
+    {
+      "type": "narration",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": "the hedgehog and the tortoise sit side by side on a warm stone by the river, sharing berries",
+      "next": "end_feast",
+      "options": [],
+      "open_prompt": null,
+      "ending": null,
+      "id": "river",
+      "title": "A riddle by the river",
+      "location_id": "river",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "They sat on a warm stone and ate berries together."
+        },
+        {
+          "speaker": "moss",
+          "text": "Here is a riddle: what gets bigger the more you give it away?"
+        }
+      ]
+    },
+    {
+      "type": "choice",
+      "characters_present": [
+        "pip"
+      ],
+      "image_action": "the hedgehog sits alone by the river with a full basket, looking a little lonely",
+      "next": null,
+      "options": [
+        {
+          "id": "find",
+          "label": "Go find Moss",
+          "target": "find_moss"
+        },
+        {
+          "id": "eat",
+          "label": "Eat them alone",
+          "target": "end_alone"
+        }
+      ],
+      "open_prompt": null,
+      "ending": null,
+      "id": "river_alone",
+      "title": "Berries alone",
+      "location_id": "river",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pip sat by the river with the whole basket."
+        },
+        {
+          "speaker": "narrator",
+          "text": "But somehow, the berries did not taste very sweet."
+        }
+      ]
+    },
+    {
+      "type": "open_prompt",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": null,
+      "next": null,
+      "options": [],
+      "open_prompt": {
+        "question": "What should Pip say to Moss?",
+        "reask_line": "What could Pip say to Moss? You can say anything.",
+        "bridge_line": "Pip took a deep breath and spoke.",
+        "branches": [
+          {
+            "id": "sorry",
+            "description": "The child has Pip say sorry, offer berries, share, or say something kind.",
+            "button_label": "Say sorry and share",
+            "target": "end_partial"
+          },
+          {
+            "id": "unkind",
+            "description": "The child has Pip say something unkind, or refuse to share again.",
+            "button_label": "Just say hello",
+            "target": "end_alone"
+          }
+        ],
+        "fallback_branch_id": "sorry"
+      },
+      "ending": null,
+      "id": "find_moss",
+      "title": "Finding Moss",
+      "location_id": "hollow",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pip found Moss resting by a mushroom."
+        }
+      ]
+    },
+    {
+      "type": "ending",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": "the hedgehog and the tortoise laugh together by the sparkling river at sunset, an empty basket between them",
+      "next": null,
+      "options": [],
+      "open_prompt": null,
+      "ending": {
+        "tag": "lesson_achieved",
+        "title": "The Sweetest Berries",
+        "explanation_for_parent": "Pip shared straight away and discovered that sharing made the moment better for both friends.",
+        "invitation": "What do you think would happen if Pip had kept the berries? Let's find out!"
+      },
+      "id": "end_feast",
+      "title": "The sweetest berries",
+      "location_id": "river",
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "A friendship! It gets bigger the more you give!"
+        },
+        {
+          "speaker": "narrator",
+          "text": "And those were the sweetest berries Pip had ever tasted."
+        }
+      ]
+    },
+    {
+      "type": "ending",
+      "characters_present": [
+        "pip",
+        "moss"
+      ],
+      "image_action": "the hedgehog offers the basket to the smiling tortoise in front of a mushroom house",
+      "next": null,
+      "options": [],
+      "open_prompt": null,
+      "ending": {
+        "tag": "lesson_partial",
+        "title": "Never Too Late",
+        "explanation_for_parent": "Pip kept the berries at first but changed course and made it right, which shows the lesson can be learned after a mistake.",
+        "invitation": "Can you help Pip share right away next time?"
+      },
+      "id": "end_partial",
+      "title": "Sorry, Moss",
+      "location_id": "hollow",
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "I am sorry, Moss. Please, have some berries."
+        },
+        {
+          "speaker": "moss",
+          "text": "Thank you, Pip. It is never too late to be kind."
+        }
+      ]
+    },
+    {
+      "type": "ending",
+      "characters_present": [
+        "pip"
+      ],
+      "image_action": "the hedgehog sits in the doorway at dusk holding an empty basket, looking thoughtful",
+      "next": null,
+      "options": [],
+      "open_prompt": null,
+      "ending": {
+        "tag": "lesson_missed",
+        "title": "A Quiet Evening",
+        "explanation_for_parent": "Pip kept everything, and the story shows gently that it felt lonely; a good moment to talk about how Moss might have felt.",
+        "invitation": "Shall we try again and see what happens if Pip shares?"
+      },
+      "id": "end_alone",
+      "title": "A quiet evening",
+      "location_id": "hollow",
+      "lines": [
+        {
+          "speaker": "narrator",
+          "text": "Pip ate all the berries alone. The evening was very quiet."
+        },
+        {
+          "speaker": "narrator",
+          "text": "Maybe tomorrow, Pip will find a friend to share with."
+        }
+      ]
+    }
+  ]
+}
