@@ -29,23 +29,30 @@ Every CLI action (plan, serve, build, play, export, demo) must also be possible 
 
 ## 4. Model tiers
 
-Model names and prices are config values, never hard-coded. The tiers below are a starting proposal (Claude, 2026-12-11), based on the OpenAI pricing page as read on 2026-12-11: https://developers.openai.com/api/docs/pricing . Prices must be re-checked before implementation; the pricing page gives image costs as tokens only, so per-image cost needs the calculator in the image generation guide.
+Model names and prices are config values, never hard-coded. Tiers revised on 2026-12-11 to match a setup Juliën already ran in another product (economy at about $0.10 per comparable generation; rates checked by Juliën on 2026-11-08). Earlier draft names from the pricing page were dropped in favour of this proven setup. (Juliën provided the setup, Claude split it per role.)
 
-Text prices are per 1M tokens (input / output), standard tier.
+Per-image output estimates for gpt-image-2 at 1024x1024: about $0.006 low, $0.053 medium, $0.211 high (source: https://wavespeed.ai/blog/posts/gpt-image-2-pricing-2026/ , April 2026; official: https://openai.com/api/pricing/ ). Juliën's figures match: 6 images plus 20k input / 10k output tokens cost about $0.10 (economy) and $1.47 (high).
 
 | Role | Economy | Medium | Premium |
 |------|---------|--------|---------|
-| Story planner and revision | gpt-6.1-terra ($0.50 / $2.50) | gpt-6.1-sol ($1.00 / $5.00) | gpt-6.2-sol ($1.00 / $5.00, newer) |
-| Cohesion check | gpt-6-luna ($0.05 / $0.25) | gpt-6.1-terra | gpt-6.1-sol |
-| Runtime interpretation (latency matters) | gpt-6-luna | gpt-6-luna | gpt-6.1-terra |
-| Brief suggestions (if adopted) | gpt-6-luna | gpt-6-luna | gpt-6.1-terra |
-| Images | gpt-image-2.5-flare, low quality | gpt-image-2.6-flare, medium quality | gpt-image-2.6-sunburst, high quality |
-| Moderation | OpenAI moderation endpoint (verify current model name and price) | same | same |
+| Story planner and revision | gpt-5.4-mini | gpt-5.4 | gpt-5.4 |
+| Cohesion check | gpt-5.4-mini | gpt-5.4-mini | gpt-5.4 |
+| Brief inspiration cards and art style text | gpt-5.4-mini | gpt-5.4-mini | gpt-5.4-mini |
+| Runtime interpretation (latency matters) | gpt-5.4-mini | gpt-5.4-mini | gpt-5.4-mini |
+| Images | gpt-image-2, low | gpt-image-2, medium | gpt-image-2, high |
+| Moderation | omni-moderation-latest | same | same |
+| Image size | 1024x1024 | 1024x1024 | 1024x1024 |
+
+Rough cost per complete story (12 story images, 3 art style previews, a few regenerated after feedback, roughly 30 text calls including interpretation during one playthrough). These are estimates, not measurements:
+- Economy: about $0.15 to $0.30
+- Medium: about $1.00 to $1.50
+- Premium: about $3.50 to $5.00
+Images dominate cost at medium and premium. Real costs will be logged per call and compared with these estimates.
 
 Notes:
-- The large "astra" models ($4-10 input) are deliberately excluded because of the small budget.
-- Which image variant (flare vs sunburst) is cheaper is not stated on the pricing page; to be verified in the image guide before building.
-- Images will dominate cost. 12 images per story is the default cap.
+- Runtime interpretation stays on the mini model in every tier because the game waits on it (8 s timeout).
+- gpt-image-2.5-flare and -sunburst also exist (https://developers.openai.com/api/docs/models/gpt-image-2.5-flare). They are not in the presets until their per-image cost and consistency are checked; they can be set via the Custom option.
+- The settings overlay offers the three presets plus Custom (editable model names, image quality and size). Moderation stays on in every preset. Juliën's screenshot was a reference for this selector only, not for colours or styling.
 
 ## 5. Front-end
 
@@ -87,5 +94,6 @@ Notes:
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description; model tiers proposed by Claude.
+- 2026-12-11: Model tiers replaced with Juliën's proven gpt-5.4 / gpt-image-2 setup.
 - 2026-12-11: Round 3 and 4 details: central prompt file, runtime re-ask, two PDFs, revision view, settings.
 - 2026-12-11: Plain JavaScript allowed; brief suggestion calls added.
