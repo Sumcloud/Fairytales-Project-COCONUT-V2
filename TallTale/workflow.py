@@ -11,7 +11,6 @@ import secrets
 from pathlib import Path
 
 from .assets.images import generate_reference_images, generate_story_images
-from .brief.schema import Brief
 from .brief.suggest import StyleInterpretations, SuggestionCards
 from .config import AppConfig
 from .gateway import CapReached, Gateway
@@ -171,33 +170,17 @@ class DraftStore:
 
 def suggest_cards(cfg: AppConfig, draft: DraftStore, phase: str, partial: dict, count: int = 3) -> list[dict]:
     gw = Gateway(cfg, providers_for(cfg), draft.log, budget_store=draft)
-    res = gw.structured("brief", "planner.system", "brief.suggest", SuggestionCards, system_vars={"brief": _safe_brief_vars(partial), "max_images": 0},
+    res = gw.structured("brief", "brief.system", "brief.suggest", SuggestionCards,
                         user_vars={"phase": phase, "brief": {k: v for k, v in partial.items() if isinstance(v, (str, int, float))}, "count": count},
                         count_towards_cap=False)
     return [c.model_dump() for c in res.cards][:count]
-
-
-def _safe_brief_vars(partial: dict) -> dict:
-    base = Brief.model_construct(**{k: v for k, v in Brief.model_construct().__dict__.items()})
-    d = {f: getattr(base, f, None) for f in Brief.model_fields}
-    d.update({k: v for k, v in partial.items() if k in Brief.model_fields})
-    d.setdefault("forbidden_themes", [])
-    for k in ("child_age_range", "language"):
-        d[k] = d.get(k) or {"child_age_range": "5-7", "language": "en"}[k]
-    d["forbidden_themes"] = d.get("forbidden_themes") or []
-    d["allow_sad_endings"] = bool(d.get("allow_sad_endings"))
-    d["open_prompt_share"] = float(d.get("open_prompt_share") or 0.3)
-    d["length"] = int(d.get("length") or 10)
-    d["number_of_endings"] = int(d.get("number_of_endings") or 3)
-    return d
 
 
 def style_previews(cfg: AppConfig, draft: DraftStore, art_style: str, universe: str) -> list[dict]:
     """Interpret the parent's art-style words a few ways and render one small sample image each."""
     gw = Gateway(cfg, providers_for(cfg), draft.log, budget_store=draft)
     n = max(1, min(3, cfg.caps.max_style_previews))
-    res = gw.structured("brief", "planner.system", "brief.style_interpret", StyleInterpretations,
-                        system_vars={"brief": _safe_brief_vars({"art_style": art_style, "universe": universe}), "max_images": 0},
+    res = gw.structured("brief", "brief.system", "brief.style_interpret", StyleInterpretations,
                         user_vars={"art_style": art_style, "universe": universe or "a fairytale world", "count": n},
                         count_towards_cap=False)
     out = []

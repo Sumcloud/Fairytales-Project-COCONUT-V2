@@ -31,7 +31,7 @@ talltale = "TallTale.cli:main"
 include = ["TallTale*"]
 
 [tool.setuptools.package-data]
-"*" = ["*.yaml", "*.json", "*.html", "*.css", "*.js", "*.j2", "*.rpy.j2", "*.png", "*.ttf"]
+"*" = ["*.yaml", "*.json", "*.html", "*.css", "*.js", "*.rpy", "*.png", "*.ttf", "*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

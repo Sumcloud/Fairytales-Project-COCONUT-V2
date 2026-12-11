@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="page">
+  <nav class="thread-progress" id="thread-progress">
+    {% for ph in t.phases %}
+      {% if not loop.first %}<div class="seg" data-seg="{{ loop.index0 }}"></div>{% endif %}
+      <div class="knot" data-goto="{{ loop.index0 }}"><div class="pin"></div><span>{{ ph.label }}</span></div>
+    {% endfor %}
+  </nav>
+
+  <div class="table-wrap">
+    <form id="brief-form" autocomplete="off" onsubmit="return false">
+      <!-- 1 lesson -->
+      <section class="phase" data-phase="lesson">
+        <h2>{{ t.phases[0].title }}</h2>
+        <p class="help">{{ t.phases[0].help }}</p>
+        <label class="field" for="lesson">{{ t.fields.lesson }}</label>
+        <input type="text" id="lesson" name="lesson" maxlength="200">
+        <div class="inspire-row"><button type="button" class="btn soft" data-inspire="lesson" data-target="lesson">&#10022; {{ t.inspire }}</button><span class="muted small" data-status="lesson"></span></div>
+        <div class="cards" data-cards="lesson"></div>
+        <label class="field">{{ t.fields.lesson_nuance }}</label>
+        <div class="two-col">
+          <div class="wrong"><span class="small muted">{{ t.fields.wrong }}</span><textarea id="nuance_wrong"></textarea></div>
+          <div class="right"><span class="small muted">{{ t.fields.right }}</span><textarea id="nuance_right"></textarea></div>
+        </div>
+        <div class="inspire-row"><button type="button" class="btn soft" data-inspire="nuance" data-target="nuance">&#10022; {{ t.inspire }}</button><span class="muted small" data-status="nuance"></span></div>
+        <div class="cards" data-cards="nuance"></div>
+      </section>
+
+      <!-- 2 world -->
+      <section class="phase" data-phase="world">
+        <h2>{{ t.phases[1].title }}</h2>
+        <p class="help">{{ t.phases[1].help }}</p>
+        <label class="field" for="universe">{{ t.fields.universe }}</label>
+        <textarea id="universe" name="universe"></textarea>
+        <div class="inspire-row"><button type="button" class="btn soft" data-inspire="world" data-target="universe">&#10022; {{ t.inspire }}</button><span class="muted small" data-status="world"></span></div>
+        <div class="cards" data-cards="world"></div>
+        <label class="field" for="tone">{{ t.fields.tone }}</label>
+        <input type="text" id="tone" name="tone">
+        <div class="inspire-row"><button type="button" class="btn soft" data-inspire="tone" data-target="tone">&#10022; {{ t.inspire }}</button><span class="muted small" data-status="tone"></span></div>
+        <div class="cards" data-cards="tone"></div>
+        <label class="field" for="art_style">{{ t.fields.art_style }}</label>
+        <input type="text" id="art_style" name="art_style" placeholder="soft watercolour, pastel colours, rounded shapes">
+        <div class="inspire-row"><button type="button" class="btn soft" id="preview-btn">&#9673; {{ t.preview_styles }}</button><span class="muted small" id="preview-status"></span></div>
+        <div class="style-previews" id="style-previews"></div>
+      </section>
+
+      <!-- 3 characters -->
+      <section class="phase" data-phase="characters">
+        <h2>{{ t.phases[2].title }}</h2>
+        <p class="help">{{ t.phases[2].help }}</p>
+        <div class="char-row small muted"><span>{{ t.fields.char_name }}</span><span>{{ t.fields.char_role }}</span><span>{{ t.fields.char_description }}</span><span></span></div>
+        <div class="char-list" id="char-list"></div>
+        <div class="inspire-row">
+          <button type="button" class="btn" id="add-char">+ {{ t.fields.add_character }}</button>
+          <button type="button" class="btn soft" data-inspire="characters" data-target="characters">&#10022; {{ t.inspire }}</button><span class="muted small" data-status="characters"></span>
+        </div>
+        <div class="cards" data-cards="characters"></div>
+      </section>
+
+      <!-- 4 shape -->
+      <section class="phase" data-phase="shape">
+        <h2>{{ t.phases[3].title }}</h2>
+        <p class="help">{{ t.phases[3].help }}</p>
+        <div class="shape-grid">
+          <div>
+            <div class="slider-row"><label>{{ t.fields.length }} <span id="length-val"></span></label><input type="range" id="length" min="4" max="20" value="10"></div>
+            <div class="slider-row"><label>{{ t.fields.number_of_endings }} <span id="endings-val"></span></label><input type="range" id="number_of_endings" min="2" max="5" value="3"></div>
+            <div class="slider-row"><label>{{ t.fields.open_prompt_share }} <span id="share-val"></span></label><input type="range" id="open_prompt_share" min="0" max="100" step="10" value="30"></div>
+            <div class="slider-row"><label>{{ t.fields.max_free_text_length }} <span id="maxlen-val"></span></label><input type="range" id="max_free_text_length" min="20" max="120" step="10" value="60"></div>
+            <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="allow_sad_endings"> {{ t.fields.allow_sad_endings }}</label>
+          </div>
+          <svg id="shape-preview" viewBox="0 0 400 220" aria-label="Story shape preview"></svg>
+        </div>
+      </section>
+
+      <!-- 5 guardrails -->
+      <section class="phase" data-phase="guardrails">
+        <h2>{{ t.phases[4].title }}</h2>
+        <p class="help">{{ t.phases[4].help }}</p>
+        <label class="field" for="forbidden_themes">{{ t.fields.forbidden_themes }}</label>
+        <input type="text" id="forbidden_themes" placeholder="death, weapons">
+        <div class="inspire-row"><button type="button" class="btn soft" data-inspire="guardrails" data-target="forbidden_themes">&#10022; {{ t.inspire }}</button><span class="muted small" data-status="guardrails"></span></div>
+        <div class="cards" data-cards="guardrails"></div>
+        <label class="field" for="parent_notes">{{ t.fields.parent_notes }}</label>
+        <textarea id="parent_notes"></textarea>
+        <label class="field" for="child_age_range">{{ t.fields.child_age_range }}</label>
+        <input type="text" id="child_age_range" value="5-7" style="max-width:120px">
+      </section>
+
+      <!-- 6 summary -->
+      <section class="phase" data-phase="summary">
+        <h2>{{ t.phases[5].title }}</h2>
+        <p class="help">{{ t.phases[5].help }}</p>
+        <div id="summary-card" class="card story-font"></div>
+        <div id="brief-errors"></div>
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <button type="button" class="btn primary big" id="start-story">{{ t.start_story }}</button>
+          <span class="muted small" id="start-status"></span>
+        </div>
+      </section>
+
+      <div class="nav-row">
+        <button type="button" class="btn" id="prev">&larr; {{ t.back }}</button>
+        <button type="button" class="btn primary" id="next">{{ t.next }} &rarr;</button>
+      </div>
+    </form>
+
+    <aside class="story-card-preview" id="live-card" aria-live="polite"></aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.TT = { strings: {{ t | tojson }}, prefill: {{ prefill | tojson }}, fromRun: {{ (request.query_params.get('from_run') or none) | tojson }} };
+</script>
+<script src="/static/brief.js"></script>
+{% endblock %}

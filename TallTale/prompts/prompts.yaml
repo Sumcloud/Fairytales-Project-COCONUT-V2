@@ -169,12 +169,21 @@ prompts:
       the nodes you changed, with feedback_ids empty.
 
   # ---------------------------------------------------------------- brief builder
-  brief.suggest:
+  brief.system:
     version: 1
+    role: brief
+    purpose: Short system prompt for helper calls in the story table (inspiration cards, art style reading).
+    template: |
+      You help a parent write a brief for a modern fairytale for a young child. The parent is the
+      author: offer ideas, never decide for them. Be concrete, warm and brief. Never use real
+      children's names. Everything must be gentle and age-appropriate.
+
+  brief.suggest:
+    version: 2
     role: brief
     purpose: Inspiration cards for one phase of the story table, built on what the parent already wrote.
     template: |
-      A parent is writing a brief for a fairytale for a child aged {{ brief.child_age_range or "5-7" }}.
+      A parent is writing a brief for a fairytale for a child aged {{ brief.get("child_age_range") or "5-7" }}.
       They are on the step "{{ phase }}". What they have so far:
       {% for k, v in brief.items() if v %}
       - {{ k }}: {{ v }}

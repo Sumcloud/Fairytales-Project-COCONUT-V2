@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="page wide">
+  <div class="eval-grid">
+    <div class="board-scroll">
+      <div class="board-head">
+        <div class="title-card">
+          <span class="badge lilac">{{ t.eval.title }}</span>
+          <h1>{{ plan.title }}</h1>
+          <div class="muted">{{ plan.lesson }}</div>
+          {% if route and route.playthroughs|length > 1 %}
+          <div style="margin-top:8px" class="small">
+            {% for p in route.playthroughs %}
+              <a class="btn ghost" href="?playthrough={{ p.key }}">{{ loop.index }}. {{ p.ending }}</a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+    <aside class="side">
+      {% if not route %}
+        <p class="muted">{{ t.eval.no_route }}</p>
+      {% else %}
+      <form id="eval-form">
+        <input type="hidden" name="playthrough" value="{{ route.playthrough }}">
+        {% if route.ending %}
+        <div class="note-box">
+          <b>{{ t.board.tag[route.ending.tag] }}: {{ route.ending.title }}</b>
+          <div>{{ route.ending.explanation_for_parent }}</div>
+        </div>
+        {% endif %}
+        <p class="small muted">{{ route.steps|length }} scenes &middot; {{ route.total_seconds }} s</p>
+        {% for s in route.steps %}
+          {% if s.choice %}
+            <div class="small"><b>{{ s.node.title }}</b>: {{ s.choice.label }}</div>
+          {% endif %}
+          {% if s.answer %}
+          <div class="answer">
+            <div class="small muted">{{ s.node.open_prompt.question if s.node.open_prompt else s.node.title }}</div>
+            {% if s.answer.text %}<div>{{ t.eval.said }}: <q>{{ s.answer.text }}</q></div>{% else %}<div class="muted small">(buttons)</div>{% endif %}
+            {% if s.reasks %}<div class="small muted">Re-asked after: {{ s.reasks|join(', ') }}</div>{% endif %}
+            <div class="small">{{ t.eval.went_to }}: <b>{{ s.answer.branch_label }}</b>{% if s.answer.confidence is number %} &middot; {{ '%.2f'|format(s.answer.confidence) }}{% endif %}{% if s.answer.fallback_used %} &middot; fallback{% endif %}</div>
+            {% if s.answer.text %}
+            <div class="small" style="margin-top:4px">{{ t.eval.understood }}
+              <span class="yn">
+                {% set cur = (evaluation.understood.get(s.node_id) if evaluation else none) %}
+                <label><input type="radio" name="understood__{{ s.node_id }}" value="yes" {% if cur == 'yes' %}checked{% endif %}><span>{{ t.eval.yes }}</span></label>
+                <label><input type="radio" name="understood__{{ s.node_id }}" value="no" {% if cur == 'no' %}checked{% endif %}><span>{{ t.eval.no }}</span></label>
+              </span>
+            </div>
+            {% endif %}
+          </div>
+          {% endif %}
+        {% endfor %}
+        <h3 style="margin-top:18px">{{ t.eval.title }}</h3>
+        {% for key, label in ratings %}
+          <div class="small" style="font-weight:600">{{ label }}</div>
+          <div class="rating">
+            {% for v in range(1, 6) %}
+            <label><input type="radio" name="{{ key }}" value="{{ v }}" {% if evaluation and evaluation.ratings.get(key) == v %}checked{% endif %}><span>{{ v }}</span></label>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        <label class="field">{{ t.eval.reflection }}</label>
+        <textarea name="reflection">{{ evaluation.reflection if evaluation else '' }}</textarea>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn primary" type="submit">{{ t.eval.save }}</button>
+          <button class="btn soft" type="button" id="export-btn">{{ t.eval.export }}</button>
+        </div>
+        <div id="export-links" style="margin-top:10px"></div>
+      </form>
+      {% endif %}
+    </aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.TT = { runId: {{ run_id | tojson }}, playId: {{ play_id | tojson }}, strings: {{ t | tojson }}, playthrough: {{ (route.playthrough if route else none) | tojson }} };</script>
+<script src="/static/pinboard.js"></script>
+<script>
+(async function () {
+  const q = TT.playthrough ? '?playthrough=' + encodeURIComponent(TT.playthrough) : '';
+  const r = await api(`/api/runs/${TT.runId}/plays/${TT.playId}/route${q}`);
+  if (r.plan) {
+    const out = Pinboard.render($('#board'), { plan: r.plan, layout: r.layout, assets: r.assets, strings: TT.strings, order: r.visited, animate: false });
+    Pinboard.walk($('#board'), r.visited, r.edges);
+  }
+  const form = $('#eval-form');
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const res = await api(`/api/runs/${TT.runId}/plays/${TT.playId}/evaluation`, new FormData(form));
+    toast(res.ok ? 'Saved' : (res.error || 'Could not save'));
+  });
+  $('#export-btn').addEventListener('click', async () => {
+    toast('Exporting...');
+    const res = await api(`/api/runs/${TT.runId}/plays/${TT.playId}/export${q}`, {});
+    const box = $('#export-links'); box.innerHTML = '';
+    if (!res.ok) return toast(res.error || 'Export failed', 5000);
+    box.append(el('a', { class: 'btn', href: res.storybook, target: '_blank', text: TT.strings.eval.storybook }), ' ',
+               el('a', { class: 'btn', href: res.report, target: '_blank', text: TT.strings.eval.report }));
+  });
+})();
+</script>
+{% endblock %}

@@ -38,6 +38,9 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | L1 | Calm, modern app shell inspired by Notion, easy on the eyes, with pastel colours. The story content (text, images, graph) is the colourful part where attention naturally settles. | Together (Claude proposed calm shell, Juliën added pastels and Notion) | 2026-12-11 |
 | L2 | Typography: no cheesy storybook fonts, but not corporate Helvetica either. A friendly, readable humanist typeface. | Juliën | 2026-12-11 |
 
+| L3 | The Ren'Py game should match the story somewhat: its interface colours are derived from the story's own palette (light theme), and it uses the same friendly typeface. | Juliën (match the story), Claude (how) | 2026-12-11 |
+| L4 | Typefaces: Nunito Sans for the web app interface, Nunito (slightly rounder) for story text in the app, the game and the storybook PDF. Both are open source (OFL). | Claude | 2026-12-11 |
+
 ## 3. Brief builder
 
 | # | Decision | Who | Date |
@@ -73,6 +76,9 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | R6 | Reject ends the run as specified, but offers an extra button "start a new story from this brief" so the parent does not redo the brief. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
 | R7 | Settings overlay (top right) contains: model tier (economy, medium, premium), image quality, budget caps, child-facing replies on or off, interpretation confidence threshold, Ren'Py SDK path. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
 
+| R8 | The parent may approve the first version without using the feedback round. Nothing downstream runs without an explicit approval. | Claude | 2026-12-11 |
+| R9 | "Final scene texts": the planner already writes the full scene text, because the parent must review real text, not outlines. Finalising after approval freezes the approved story and retries any image that fell back to a placeholder. | Claude (interpretation of step 4 of the flow) | 2026-12-11 |
+
 ## 5. Play experience
 
 | # | Decision | Who | Date |
@@ -98,6 +104,8 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | E4 | Two separate exports: (a) a storybook keepsake PDF of the route, nice enough to stand on its own; (b) a concise, somewhat formal parent report (ending type, gentle explanation, the child's answers and interpretation, ratings). | Together (Claude proposed keepsake plus appendix, Juliën split it into two) | 2026-12-11 |
 | E5 | Keep costs down for exports: the PDFs reuse images already generated; no new image or text generation for the export, apart from moderation of the player's text. | Juliën (cost), Claude (how) | 2026-12-11 |
 
+| E6 | Storybook layout: landscape picture-book pages, cover with title, logline and first picture, then each visited scene with its picture beside the text, the child's typed words as "You said: ...", and the ending with its invitation. | Claude | 2026-12-11 |
+
 ## 7. Out of scope (v1)
 
 Text-to-speech, voice input, accounts, hosting, mobile or web builds, languages other than English, exporting all paths, more than one review round, real children. (Juliën, 2026-12-11)
@@ -105,6 +113,7 @@ Text-to-speech, voice input, accounts, hosting, mobile or web builds, languages 
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description. Open questions listed.
+- 2026-12-11: Planning closed by Juliën ("we can get to building"). Build decisions added: L3, L4, R8, R9, E6.
 - 2026-12-11: Round 4 settled: feedback chips, in-place revision view, reject with "new story from this brief", settings overlay contents, brief.yaml as stored format.
 - 2026-12-11: Round 3 settled: child-facing reply, garbled input, open prompt layout, blurred backgrounds, endings gallery, evaluation page and ratings, two PDF exports.
 - 2026-12-11: Round 2 settled: look and feel, brief phase order, art style preview, pinboard generation view, graph-first review, parent-chosen names.

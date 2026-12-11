@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block topbar_extra %}
+<div id="mode-toggle" style="display:none">
+  <button class="btn ghost" type="button" data-mode="board">{{ t.board.board_mode }}</button>
+  <button class="btn ghost" type="button" data-mode="book">{{ t.board.read_mode }}</button>
+</div>
+{% endblock %}
+{% block body %}
+<main class="page wide">
+  <div class="board-layout no-panel" id="layout">
+    <div class="board-scroll" id="board-scroll">
+      <div class="board-head">
+        <div class="title-card" id="title-card">
+          <span class="badge lilac" id="status-badge"></span>
+          <h1 id="story-title">{{ brief.lesson }}</h1>
+          <div class="muted" id="story-logline">{{ brief.universe }}</div>
+          <div class="cast" id="cast"></div>
+        </div>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="book" id="book" style="display:none"></div>
+    </div>
+    <aside class="side" id="side">
+      <button class="btn ghost close" type="button" id="close-side">&times;</button>
+      <div id="side-content"></div>
+      <form id="fb-form" onsubmit="return false"></form>
+    </aside>
+  </div>
+  <div class="progress-feed" id="progress-feed" style="display:none">
+    <b>{{ t.board.progress_title }}</b>
+    <ul id="progress-list"></ul>
+  </div>
+  <div class="bottom-bar" id="bottom-bar" style="display:none"></div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.TT = { runId: {{ run_id | tojson }}, strings: {{ t | tojson }} };</script>
+<script src="/static/pinboard.js"></script>
+<script src="/static/run.js"></script>
+{% endblock %}

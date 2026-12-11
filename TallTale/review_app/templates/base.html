@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ cfg.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ t.app_name }}{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-dot"></span>{{ t.app_name }}</a>
+    <span class="muted small">{{ t.tagline }}</span>
+    <span class="spacer"></span>
+    {% block topbar_extra %}{% endblock %}
+    <span class="tier-pill" id="tier-pill">{{ cfg.active_tier }}{% if cfg.provider == 'mock' %} &middot; mock{% endif %}</span>
+    <button class="btn ghost" id="open-settings" type="button" aria-label="{{ t.settings }}">&#9881; {{ t.settings }}</button>
+  </header>
+  {% block body %}{% endblock %}
+
+  <div class="overlay" id="settings-overlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-label="{{ t.settings }}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>{{ t.settings }}</h2>
+        <button class="btn ghost" type="button" data-close>&times;</button>
+      </div>
+      <form id="settings-form">
+        <label class="field">Model budget</label>
+        <div class="tier-cards">
+          {% for tier in ['economy', 'medium', 'premium', 'custom'] %}
+          <label><input type="radio" name="active_tier" value="{{ tier }}"><div>{{ tier|capitalize }}</div></label>
+          {% endfor %}
+        </div>
+        <p class="help" id="tier-help"></p>
+        <details class="models" open>
+          <summary>Models for this tier</summary>
+          <div id="tier-models"></div>
+        </details>
+        <label class="field">Limits per story</label>
+        <div class="row">
+          <div><span class="small muted">Images in a story</span><input type="number" name="max_images_per_story" min="1" max="40"></div>
+          <div><span class="small muted">Generated images incl. redo</span><input type="number" name="max_image_calls_per_story" min="1" max="80"></div>
+        </div>
+        <div class="row">
+          <div><span class="small muted">Text calls</span><input type="number" name="max_text_calls_per_story" min="5" max="200"></div>
+          <div><span class="small muted">Cost cap in USD (empty = none)</span><input type="text" name="max_cost_per_story_usd"></div>
+        </div>
+        <label class="field">While playing</label>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="child_facing_replies"> Short AI reply after a typed answer</label>
+        <div class="row"><div><span class="small muted">Confidence needed before following a typed answer (0 to 1)</span><input type="text" name="confidence_threshold"></div></div>
+        <label class="field">Ren'Py SDK folder</label>
+        <input type="text" name="sdk_path" placeholder="C:\Code\RenPy\renpy-8.5.3-sdk">
+        <label class="field">Provider</label>
+        <select name="provider"><option value="openai">OpenAI</option><option value="mock">Mock (offline, no costs)</option></select>
+        <p class="help">The API key is read from the OPENAI_API_KEY environment variable (.env) and is never stored here.</p>
+        <div style="margin-top:16px;display:flex;gap:8px"><button class="btn primary" type="submit">Save settings</button><span id="settings-saved" class="muted small"></span></div>
+      </form>
+    </div>
+  </div>
+  <script src="/static/common.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
