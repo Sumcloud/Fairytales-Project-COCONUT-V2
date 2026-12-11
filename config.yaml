@@ -77,9 +77,7 @@ web:
   port: 8000
 
 renpy:
-  sdk_path: null             # e.g. C:\Code\RenPy\renpy-8.5.3-sdk
-  screen_width: 1920
-  screen_height: 1080
+  sdk_path: null             # e.g. C:\Code\RenPy\renpy-8.5.3-sdk  (the game uses the SDK's 1280x720 GUI template)
 
 export:
   max_images_in_pdf: 6

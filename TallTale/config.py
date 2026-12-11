@@ -47,8 +47,6 @@ class WebCfg(BaseModel):
 
 class RenpyCfg(BaseModel):
     sdk_path: str | None = None
-    screen_width: int = 1920
-    screen_height: int = 1080
 
 
 class ExportCfg(BaseModel):
