@@ -50,6 +50,7 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | B7 | An informal progress indicator shows the narrative taking shape as the parent moves through the phases (not a plain "step 3 of 6" bar). | Juliën | 2026-12-11 |
 | B8 | Art style preview: 2 to 3 small sample images so the parent picks a style they can see, each with a short text describing how the system interpreted the parent's art-style description. | Together (Claude proposed images, Juliën added the interpretation text) | 2026-12-11 |
 | B9 | Character names are chosen by the parent (the story writer), not generated. Names are story text only and are never put into image prompts. | Juliën | 2026-12-11 |
+| B10 | The web brief builder is the main path. It saves brief.yaml as the stored format, so the CLI and the UI share the same brief. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
 | B5 | The LLM may suggest content during the brief (lesson ideas, character sketches, etc.). The parent picks, edits or ignores. No special acceptance tracking is needed for brief suggestions. | Juliën | 2026-12-11 |
 
 ## 4. Story generation before review
@@ -66,6 +67,11 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | R1 | Exactly one feedback round. Feedback per node, per image, plus a general comment, submitted once. Revision is a whole-story rewrite in one call. Approve or reject afterwards; reject ends the run. | Juliën | 2026-12-11 |
 | R2 | After building, scenes are shown as a node graph. | Juliën | 2026-12-11 |
 | R3 | Review layout: the graph (pinboard) is the main view. Clicking a node opens a side panel with its text, options, branches, image and feedback boxes. Nodes with feedback get a visible mark; endings are coloured by lesson outcome. A "read it like a book" toggle walks one path in story order with the graph as a mini-map. | Together (Claude proposed, Juliën chose graph-first) | 2026-12-11 |
+
+| R4 | Quick reaction chips per node and per image ("love this", "too scary", "too long", "simpler words", "change the image") next to the free-text boxes. They feed into the same single revision prompt. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
+| R5 | After revision, the pinboard is shown again: changed pins get a soft highlight and a one-line "what changed and why", linked to the feedback that caused it, so the parent sees their input was heard. Updates happen in place, without reloading the page. Then Approve or Reject. | Together (Claude proposed, Juliën added no full reload) | 2026-12-11 |
+| R6 | Reject ends the run as specified, but offers an extra button "start a new story from this brief" so the parent does not redo the brief. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
+| R7 | Settings overlay (top right) contains: model tier (economy, medium, premium), image quality, budget caps, child-facing replies on or off, interpretation confidence threshold, Ren'Py SDK path. | Together (Claude proposed, Juliën agreed) | 2026-12-11 |
 
 ## 5. Play experience
 
@@ -99,6 +105,7 @@ Text-to-speech, voice input, accounts, hosting, mobile or web builds, languages 
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description. Open questions listed.
+- 2026-12-11: Round 4 settled: feedback chips, in-place revision view, reject with "new story from this brief", settings overlay contents, brief.yaml as stored format.
 - 2026-12-11: Round 3 settled: child-facing reply, garbled input, open prompt layout, blurred backgrounds, endings gallery, evaluation page and ratings, two PDF exports.
 - 2026-12-11: Round 2 settled: look and feel, brief phase order, art style preview, pinboard generation view, graph-first review, parent-chosen names.
 - 2026-12-11: Round 1 settled: parent persona, 15-minute budget, phased brief with dynamic inspiration cards, LLM suggestions allowed, no pre-image checkpoint.

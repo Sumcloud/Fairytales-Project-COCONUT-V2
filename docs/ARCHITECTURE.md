@@ -72,11 +72,20 @@ Notes:
 - Scenes without an image: the compiler picks the most recent image of the same location and shows it with a blur transform.
 - Export produces two PDFs: storybook.pdf (keepsake layout) and parent_report.pdf (concise). Both reuse existing images; no generation calls at export time apart from moderation.
 
+## 5d. Review and settings details (from round 4)
+
+- Brief builder writes brief.yaml; pydantic validation is shared by CLI and UI. (Together, 2026-12-11)
+- Feedback chips are stored as structured tags per node or image alongside free text, and rendered into the revision prompt via the central prompt file.
+- The revision call also returns, per changed node, a short change_reason and the feedback ids it addresses. The diff summary is computed in code (plan version N vs N+1) and combined with those reasons. The page updates in place with plain JavaScript (fetch plus DOM update), no full reload.
+- "Start a new story from this brief" creates a new run_id with a copy of the brief; the rejected run stays stored and logged.
+- Settings are written to a user-level settings file that overrides config.yaml defaults; secrets stay in environment variables only.
+
 ## 6. Open architectural questions
 
-- Whether the brief builder writes YAML as its output (YAML stays the canonical format) or replaces it.
+- None at the moment.
 
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description; model tiers proposed by Claude.
+- 2026-12-11: Round 3 and 4 details: central prompt file, runtime re-ask, two PDFs, revision view, settings.
 - 2026-12-11: Plain JavaScript allowed; brief suggestion calls added.
