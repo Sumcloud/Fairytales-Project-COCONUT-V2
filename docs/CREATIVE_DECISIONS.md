@@ -16,6 +16,8 @@ Attribution key:
 | V1 | The app is called Tall-Tales. It is a co-creative system where a parent and an LLM build a modern fairytale with a moral lesson, delivered as an interactive Ren'Py visual novel. | Juliën | 2026-12-11 |
 | V2 | The parent must feel supported and creatively empowered throughout, not like they are filling in a form for a machine. | Juliën | 2026-12-11 |
 | V3 | Target player: a child aged 5 to 7 (in v1, played by an adult tester in that role). | Juliën | 2026-12-11 |
+| V4 | Target parent: millennials and older gen-z, reasonably tech-proficient. The process must not feel arduous. | Juliën | 2026-12-11 |
+| V5 | Time budget: about 15 minutes for a parent who wants to really make the story their own (shorter is fine for a quick story). | Juliën | 2026-12-11 |
 
 ## 2. Creative flow (as given at the start)
 
@@ -35,10 +37,17 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 |---|----------|-----|------|
 | B1 | Not a bland form. Must be interactive and visual, helping the parent visualise and ideate on scenes and storyline. | Juliën | 2026-12-11 |
 | B2 | Brief fields: child_age_range, lesson, lesson_nuance, universe, tone, characters (optional), art_style, length, number_of_endings (2-5), allow_sad_endings, open_prompt_share, max_free_text_length, forbidden_themes, parent_notes. | Juliën | 2026-12-11 |
-| B3 | Open: how the parent starts (blank page, inspiration cards, conversation with the LLM). | Open | |
-| B4 | Open: whether the LLM may suggest content during the brief, and how suggestions are accepted and attributed. | Open | |
+| B3 | Phased, guided "story table": one step at a time, not a single canvas (too overwhelming) and not a chat with the LLM (removes parent agency, too many calls). | Together (Claude proposed, Juliën chose) | 2026-12-11 |
+| B4 | Each step offers inspiration cards that are generated dynamically from what the parent has already entered, not a fixed list. | Juliën | 2026-12-11 |
+| B5 | The LLM may suggest content during the brief (lesson ideas, character sketches, etc.). The parent picks, edits or ignores. No special acceptance tracking is needed for brief suggestions. | Juliën | 2026-12-11 |
 
-## 4. Review and feedback
+## 4. Story generation before review
+
+| # | Decision | Who | Date |
+|---|----------|-----|------|
+| G1 | No cheap text-only go/no-go checkpoint before images. Images are generated up front so the parent judges text and images together; a fair judgement needs both. Cost is not the main concern here. | Juliën (rejected Claude's checkpoint proposal) | 2026-12-11 |
+
+## 4b. Review and feedback
 
 | # | Decision | Who | Date |
 |---|----------|-----|------|
@@ -68,3 +77,4 @@ Text-to-speech, voice input, accounts, hosting, mobile or web builds, languages 
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description. Open questions listed.
+- 2026-12-11: Round 1 settled: parent persona, 15-minute budget, phased brief with dynamic inspiration cards, LLM suggestions allowed, no pre-image checkpoint.
