@@ -325,7 +325,10 @@ def renpy_launcher(sdk_path: str) -> list[str]:
 def run_lint(project_dir: str, sdk_path: str | None, timeout: int = 180) -> dict:
     if not sdk_path or not Path(sdk_path).exists():
         return {"ran": False, "ok": None, "output": "Ren'Py SDK not configured; lint skipped."}
-    cmd = renpy_launcher(sdk_path) + [str(project_dir), "lint"]
+    try:
+        cmd = renpy_launcher(sdk_path) + [str(project_dir), "lint"]
+    except CompileError as e:
+        return {"ran": False, "ok": None, "output": str(e)}
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except Exception as e:
