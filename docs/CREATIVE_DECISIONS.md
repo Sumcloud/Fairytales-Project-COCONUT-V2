@@ -31,6 +31,13 @@ Attribution key:
 
 Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide things.
 
+## 2b. Look and feel
+
+| # | Decision | Who | Date |
+|---|----------|-----|------|
+| L1 | Calm, modern app shell inspired by Notion, easy on the eyes, with pastel colours. The story content (text, images, graph) is the colourful part where attention naturally settles. | Together (Claude proposed calm shell, Juliën added pastels and Notion) | 2026-12-11 |
+| L2 | Typography: no cheesy storybook fonts, but not corporate Helvetica either. A friendly, readable humanist typeface. | Juliën | 2026-12-11 |
+
 ## 3. Brief builder
 
 | # | Decision | Who | Date |
@@ -39,12 +46,17 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 | B2 | Brief fields: child_age_range, lesson, lesson_nuance, universe, tone, characters (optional), art_style, length, number_of_endings (2-5), allow_sad_endings, open_prompt_share, max_free_text_length, forbidden_themes, parent_notes. | Juliën | 2026-12-11 |
 | B3 | Phased, guided "story table": one step at a time, not a single canvas (too overwhelming) and not a chat with the LLM (removes parent agency, too many calls). | Together (Claude proposed, Juliën chose) | 2026-12-11 |
 | B4 | Each step offers inspiration cards that are generated dynamically from what the parent has already entered, not a fixed list. | Juliën | 2026-12-11 |
+| B6 | Phase order: (1) Lesson, with "getting it wrong" and "getting it right" as two columns; (2) World: setting and tone; (3) Characters, optional, with suggested companions; (4) Story shape: length, endings, sad endings, open-prompt share, with a live mini diagram of the branching shape; (5) Guardrails: forbidden themes, notes; (6) Summary story card to confirm. | Claude | 2026-12-11 |
+| B7 | An informal progress indicator shows the narrative taking shape as the parent moves through the phases (not a plain "step 3 of 6" bar). | Juliën | 2026-12-11 |
+| B8 | Art style preview: 2 to 3 small sample images so the parent picks a style they can see, each with a short text describing how the system interpreted the parent's art-style description. | Together (Claude proposed images, Juliën added the interpretation text) | 2026-12-11 |
+| B9 | Character names are chosen by the parent (the story writer), not generated. Names are story text only and are never put into image prompts. | Juliën | 2026-12-11 |
 | B5 | The LLM may suggest content during the brief (lesson ideas, character sketches, etc.). The parent picks, edits or ignores. No special acceptance tracking is needed for brief suggestions. | Juliën | 2026-12-11 |
 
 ## 4. Story generation before review
 
 | # | Decision | Who | Date |
 |---|----------|-----|------|
+| G2 | While generating, the story appears as it arrives on a pinboard: logline first, then characters, then each scene appears as a pin, connected by a red thread that traces the story tree, then images fill in. | Together (Claude proposed progressive reveal, Juliën proposed the pinboard and thread) | 2026-12-11 |
 | G1 | No cheap text-only go/no-go checkpoint before images. Images are generated up front so the parent judges text and images together; a fair judgement needs both. Cost is not the main concern here. | Juliën (rejected Claude's checkpoint proposal) | 2026-12-11 |
 
 ## 4b. Review and feedback
@@ -53,7 +65,7 @@ Who: Juliën, 2026-12-11. Details below refine or change this flow as we decide 
 |---|----------|-----|------|
 | R1 | Exactly one feedback round. Feedback per node, per image, plus a general comment, submitted once. Revision is a whole-story rewrite in one call. Approve or reject afterwards; reject ends the run. | Juliën | 2026-12-11 |
 | R2 | After building, scenes are shown as a node graph. | Juliën | 2026-12-11 |
-| R3 | Open: how the graph and the per-node feedback relate visually (graph as navigation, graph as the editor itself, side by side). | Open | |
+| R3 | Review layout: the graph (pinboard) is the main view. Clicking a node opens a side panel with its text, options, branches, image and feedback boxes. Nodes with feedback get a visible mark; endings are coloured by lesson outcome. A "read it like a book" toggle walks one path in story order with the graph as a mini-map. | Together (Claude proposed, Juliën chose graph-first) | 2026-12-11 |
 
 ## 5. Play experience
 
@@ -77,4 +89,5 @@ Text-to-speech, voice input, accounts, hosting, mobile or web builds, languages 
 ## Change log
 
 - 2026-12-11: File created from Juliën's initial build description. Open questions listed.
+- 2026-12-11: Round 2 settled: look and feel, brief phase order, art style preview, pinboard generation view, graph-first review, parent-chosen names.
 - 2026-12-11: Round 1 settled: parent persona, 15-minute budget, phased brief with dynamic inspiration cards, LLM suggestions allowed, no pre-image checkpoint.
